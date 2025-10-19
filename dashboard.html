@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PitchCraft | Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #1f1c2c, #928dab);
+      min-height: 100vh;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    nav {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 40px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    nav h2 {
+      background: linear-gradient(135deg,#00c6ff,#0072ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 1.6rem;
+    }
+    nav button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 8px;
+      background: #00c6ff;
+      color: white;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    nav button:hover {
+      background: #0072ff;
+    }
+
+    .container {
+      margin-top: 50px;
+      text-align: center;
+      width: 90%;
+      max-width: 600px;
+      background: rgba(255,255,255,0.12);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+
+    h3 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 120px;
+      border: none;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 16px;
+      resize: none;
+      outline: none;
+      margin-bottom: 15px;
+    }
+
+    button#generate {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg,#00c6ff,#0072ff);
+      color: white;
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    button#generate:hover {
+      background: linear-gradient(135deg,#0072ff,#00c6ff);
+    }
+
+    .output {
+      margin-top: 20px;
+      text-align: left;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 15px;
+      min-height: 100px;
+      white-space: pre-line;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <h2>PitchCraft Dashboard</h2>
+    <button id="logout">Logout</button>
+  </nav>
+
+  <div class="container">
+    <h3>Share Your Startup Idea</h3>
+    <textarea id="idea" placeholder="Write your idea here..."></textarea>
+    <button id="generate">Generate Pitch</button>
+
+    <div class="output" id="output">
+      Your AI-generated startup pitch will appear here...
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } 
+      from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+    // ✅ Your Firebase Config
+    const firebaseConfig = {
+      apiKey: "AIzaSyCZBJzDP0qepdZ_OIes7Po2w2evgZWEZQw",
+      authDomain: "mini-hackaton-1.firebaseapp.com",
+      projectId: "mini-hackaton-1",
+      storageBucket: "mini-hackaton-1.firebasestorage.app",
+      messagingSenderId: "322194246789",
+      appId: "1:322194246789:web:134c8ad4056f3329fd6dec",
+      measurementId: "G-M67WXJ7F15"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    // ✅ Logout function
+    document.getElementById("logout").onclick = function() {
+      signOut(auth).then(() => {
+        alert("Logged out successfully!");
+        window.location.href = "index.html";
+      });
+    };
+
+    // ✅ Check if user logged in
+    onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        alert("You must login first!");
+        window.location.href = "index.html";
+      }
+    });
+
+    // ✅ Generate (AI Simulation)
+    document.getElementById("generate").onclick = function() {
+      const idea = document.getElementById("idea").value.trim();
+      const output = document.getElementById("output");
+      if (idea === "") {
+        alert("Please write your idea first!");
+        return;
+      }
+
+      output.innerText = " Generating AI pitch for your idea...";
+      setTimeout(() => {
+        output.innerText =
+          "🚀 Startup Name: " + idea.split(" ")[0] + "ly\n" +
+          "💡 Tagline: 'Turning ideas into innovation.'\n" +
+          "📄 Pitch: '" + idea + " — built to change the world.'";
+      }, 1500);
+    };
+  </script>
+</body>
+</html>

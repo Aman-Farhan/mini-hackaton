@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PitchCraft | Login</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap");
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+      body {
+        background: radial-gradient(circle at top right, #928dab, #1f1c2c);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      nav {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 60px;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(14px);
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 100;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+      }
+      nav .logo {
+        font-size: 1.7rem;
+        color: #fff;
+        font-weight: 600;
+        letter-spacing: 1px;
+      }
+      nav ul {
+        display: flex;
+        gap: 25px;
+        list-style: none;
+      }
+      nav ul li a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.3s;
+      }
+      nav ul li a:hover {
+        color: #00c6ff;
+      }
+      .hero {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        height: 100vh;
+        padding-top: 80px;
+        color: white;
+      }
+      .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 10px;
+        background: linear-gradient(135deg, #00c6ff, #0072ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .hero p {
+        font-size: 1.1rem;
+        max-width: 550px;
+        color: #ddd;
+      }
+      .card {
+        margin-top: 35px;
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 40px 35px;
+        width: 350px;
+        color: white;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+        animation: fadeIn 1s ease;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .card h2 {
+        margin-bottom: 20px;
+        font-size: 26px;
+        font-weight: 600;
+      }
+      .card input {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border: none;
+        border-radius: 10px;
+        outline: none;
+        font-size: 15px;
+      }
+      .card button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #00c6ff, #0072ff);
+        color: white;
+        font-size: 17px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .card button:hover {
+        transform: scale(1.03);
+        background: linear-gradient(135deg, #0072ff, #00c6ff);
+      }
+      .card p {
+        margin-top: 12px;
+        font-size: 14px;
+      }
+      .card a {
+        color: #00c6ff;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .card a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav>
+      <div class="logo">PitchCraft</div>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+
+    <section class="hero">
+      <h1>Welcome to PitchCraft</h1>
+      <p>
+        Your AI-powered Startup Partner — create perfect pitches with one click!
+      </p>
+
+      <div class="card">
+        <h2 id="form-title">Login</h2>
+        <input type="email" id="email" placeholder="Enter Email" />
+        <input type="password" id="password" placeholder="Enter Password" />
+        <button id="submit-btn">Login</button>
+        <p id="toggle-text">
+          Don’t have an account? <a id="toggle-link" href="./home.html">Sign Up</a>
+        </p>
+      </div>
+    </section>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+      import {
+        getAuth,
+        createUserWithEmailAndPassword,
+        signInWithEmailAndPassword,
+      } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+      // 🔥 Add your Firebase config here
+      const firebaseConfig = {
+        apiKey: "AIzaSyCZBJzDP0qepdZ_OIes7Po2w2evgZWEZQw",
+        authDomain: "mini-hackaton-1.firebaseapp.com",
+        projectId: "mini-hackaton-1",
+        storageBucket: "mini-hackaton-1.firebasestorage.app",
+        messagingSenderId: "322194246789",
+        appId: "1:322194246789:web:134c8ad4056f3329fd6dec",
+        measurementId: "G-M67WXJ7F15",
+      };
+
+      firebase.initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+
+      let isLogin = true;
+      const title = document.getElementById("form-title");
+      const submitBtn = document.getElementById("submit-btn");
+      const toggleLink = document.getElementById("toggle-link");
+      const toggleText = document.getElementById("toggle-text");
+
+      // toggle
+      toggleLink.addEventListener("click", () => {
+        isLogin = !isLogin;
+        if (isLogin) {
+          title.textContent = "Login";
+          submitBtn.textContent = "Login";
+          toggleText.innerHTML = `Don’t have an account? <a id="toggle-link">Sign Up</a>`;
+        } else {
+          title.textContent = "Sign Up";
+          submitBtn.textContent = "Create Account";
+          toggleText.innerHTML = `Already have an account? <a id="toggle-link">Login</a>`;
+        }
+      });
+
+      // auth
+      submitBtn.addEventListener("click", async () => {
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+        if (!email || !password) return alert("Please fill all fields!");
+
+        try {
+          if (isLogin) {
+            await signInWithEmailAndPassword(auth, email, password);
+            alert("✅ Login Successful!");
+            window.location.href = "pitch.html";
+          } else {
+            await createUserWithEmailAndPassword(auth, email, password);
+            alert("Account Created Successfully!");
+          }
+        } catch (e) {
+          alert(e.message);
+        }
+      });
+    </script>
+  </body>
+</html>
